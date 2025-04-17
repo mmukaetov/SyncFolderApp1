@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Setting Name="FtpPort" Type="System.String" Scope="User">  
+ <Value Profile="(Default)" />  
+</Setting>
+[global::System.Configuration.UserScopedSettingAttribute()]  
+[global::System.Diagnostics.DebuggerNonUserCodeAttribute()]  
+[global::System.Configuration.DefaultSettingValueAttribute("")]  
+public string FtpPort  
+{  
+   get  
+   {  
+       return ((string)(this["FtpPort"]));  
+   }  
+   set  
+   {  
+       this["FtpPort"] = value;  
+   }  
+}
+<SettingsFile xmlns="http://schemas.microsoft.com/VisualStudio/2004/01/settings" CurrentProfile="(Default)">
+  <Profiles />
+  <Settings>
+    <Setting Name="FolderPath" Type="System.String" Scope="User">
+      <Value Profile="(Default)" />
+    </Setting>
+    <Setting Name="UsbPath" Type="System.String" Scope="User">
+      <Value Profile="(Default)" />
+    </Setting>
+    <Setting Name="FtpAddress" Type="System.String" Scope="User">
+      <Value Profile="(Default)" />
+    </Setting>
+    <Setting Name="FtpPort" Type="System.String" Scope="User">
+      <Value Profile="(Default)" />
+    </Setting>
+    <Setting Name="FtpUsername" Type="System.String" Scope="User">
+      <Value Profile="(Default)" />
+    </Setting>
+    <Setting Name="FtpPassword" Type="System.String" Scope="User">
+      <Value Profile="(Default)" />
+    </Setting>
+    <Setting Name="SyncInterval" Type="System.Int32" Scope="User">
+      <Value Profile="(Default)">-1</Value>
+    </Setting>
+  </Settings>
+</SettingsFile>
