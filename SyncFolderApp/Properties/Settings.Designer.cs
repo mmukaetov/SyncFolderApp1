@@ -69,5 +69,41 @@ namespace SyncFolderApp.Properties {
         }
 
         public string FtpPort { get; internal set; }
+
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("-1")]
+        public int SyncInterval {
+            get {
+                return ((int)(this["SyncInterval"]));
+            }
+            set {
+                this["SyncInterval"] = value;
+            }
+        }
+
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("8080")]
+        public string MobileSyncPort {
+            get {
+                return ((string)(this["MobileSyncPort"]));
+            }
+            set {
+                this["MobileSyncPort"] = value;
+            }
+        }
+
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("")]
+        public string MobileSyncToken {
+            get {
+                return ((string)(this["MobileSyncToken"]));
+            }
+            set {
+                this["MobileSyncToken"] = value;
+            }
+        }
     }
 }

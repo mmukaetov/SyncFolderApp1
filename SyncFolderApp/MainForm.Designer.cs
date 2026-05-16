@@ -38,6 +38,11 @@ namespace SyncFolderApp
             this.lblStatus = new System.Windows.Forms.Label();
             this.folderBrowserDialog = new System.Windows.Forms.FolderBrowserDialog();
             this.timerAutoSync = new System.Windows.Forms.Timer();
+            this.grpMobileSync = new System.Windows.Forms.GroupBox();
+            this.txtMobilePort = new System.Windows.Forms.TextBox();
+            this.txtMobileToken = new System.Windows.Forms.TextBox();
+            this.btnMobileServerToggle = new System.Windows.Forms.Button();
+            this.lblMobileStatus = new System.Windows.Forms.Label();
             this.SuspendLayout();
             // 
             // txtFolderPath
@@ -150,10 +155,58 @@ namespace SyncFolderApp
             this.lblStatus.Size = new System.Drawing.Size(73, 13);
             this.lblStatus.TabIndex = 11;
             this.lblStatus.Text = "Status: Ready";
-            // 
+            //
+            // grpMobileSync
+            //
+            this.grpMobileSync.Location = new System.Drawing.Point(20, 340);
+            this.grpMobileSync.Name = "grpMobileSync";
+            this.grpMobileSync.Size = new System.Drawing.Size(400, 140);
+            this.grpMobileSync.TabIndex = 12;
+            this.grpMobileSync.TabStop = false;
+            this.grpMobileSync.Text = "Mobile Sync (HTTP server)";
+            //
+            // txtMobilePort
+            //
+            this.txtMobilePort.Location = new System.Drawing.Point(15, 30);
+            this.txtMobilePort.Name = "txtMobilePort";
+            this.txtMobilePort.Size = new System.Drawing.Size(100, 20);
+            this.txtMobilePort.TabIndex = 0;
+            this.txtMobilePort.PlaceholderText = "Port (e.g. 8080)";
+            this.grpMobileSync.Controls.Add(this.txtMobilePort);
+            //
+            // txtMobileToken
+            //
+            this.txtMobileToken.Location = new System.Drawing.Point(125, 30);
+            this.txtMobileToken.Name = "txtMobileToken";
+            this.txtMobileToken.Size = new System.Drawing.Size(255, 20);
+            this.txtMobileToken.TabIndex = 1;
+            this.txtMobileToken.PlaceholderText = "Auth token";
+            this.grpMobileSync.Controls.Add(this.txtMobileToken);
+            //
+            // btnMobileServerToggle
+            //
+            this.btnMobileServerToggle.Location = new System.Drawing.Point(15, 65);
+            this.btnMobileServerToggle.Name = "btnMobileServerToggle";
+            this.btnMobileServerToggle.Size = new System.Drawing.Size(140, 25);
+            this.btnMobileServerToggle.TabIndex = 2;
+            this.btnMobileServerToggle.Text = "Start Mobile Server";
+            this.btnMobileServerToggle.UseVisualStyleBackColor = true;
+            this.btnMobileServerToggle.Click += new System.EventHandler(this.btnMobileServerToggle_Click);
+            this.grpMobileSync.Controls.Add(this.btnMobileServerToggle);
+            //
+            // lblMobileStatus
+            //
+            this.lblMobileStatus.AutoSize = false;
+            this.lblMobileStatus.Location = new System.Drawing.Point(15, 100);
+            this.lblMobileStatus.Name = "lblMobileStatus";
+            this.lblMobileStatus.Size = new System.Drawing.Size(370, 30);
+            this.lblMobileStatus.TabIndex = 3;
+            this.lblMobileStatus.Text = "Mobile sync: stopped";
+            this.grpMobileSync.Controls.Add(this.lblMobileStatus);
+            //
             // MainForm
-            // 
-            this.ClientSize = new System.Drawing.Size(450, 350);
+            //
+            this.ClientSize = new System.Drawing.Size(450, 500);
             this.Controls.Add(this.txtFolderPath);
             this.Controls.Add(this.btnFolderPathBrowse);
             this.Controls.Add(this.txtUsbPath);
@@ -166,9 +219,11 @@ namespace SyncFolderApp
             this.Controls.Add(this.btnSaveSettings);
             this.Controls.Add(this.btnSyncNow);
             this.Controls.Add(this.lblStatus);
+            this.Controls.Add(this.grpMobileSync);
             this.Name = "MainForm";
             this.Text = "Sync Folder App";
             this.Load += new System.EventHandler(this.MainForm_Load);
+            this.FormClosing += new System.Windows.Forms.FormClosingEventHandler(this.MainForm_FormClosing);
             this.ResumeLayout(false);
             this.PerformLayout();
         }
@@ -189,5 +244,10 @@ namespace SyncFolderApp
         private System.Windows.Forms.Label lblStatus;
         private System.Windows.Forms.FolderBrowserDialog folderBrowserDialog;
         private System.Windows.Forms.Timer timerAutoSync;
+        private System.Windows.Forms.GroupBox grpMobileSync;
+        private System.Windows.Forms.TextBox txtMobilePort;
+        private System.Windows.Forms.TextBox txtMobileToken;
+        private System.Windows.Forms.Button btnMobileServerToggle;
+        private System.Windows.Forms.Label lblMobileStatus;
     }
 }
