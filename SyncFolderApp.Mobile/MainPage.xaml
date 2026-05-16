@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:models="clr-namespace:SyncFolderApp.Mobile.Services"
+             x:Class="SyncFolderApp.Mobile.MainPage"
+             Title="Sync">
+    <ScrollView>
+        <VerticalStackLayout Padding="16" Spacing="12">
+            <Label Text="Desktop server" FontAttributes="Bold" />
+            <Entry x:Name="ServerEntry" Placeholder="http://192.168.1.10:8080" Keyboard="Url" />
+            <Entry x:Name="TokenEntry" Placeholder="Auth token" IsPassword="True" />
+
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="8">
+                <Button Grid.Column="0" Text="Refresh" Clicked="OnRefreshClicked" />
+                <Button Grid.Column="1" Text="Upload..." Clicked="OnUploadClicked" />
+            </Grid>
+
+            <Label x:Name="StatusLabel" TextColor="Gray" />
+            <ActivityIndicator x:Name="Busy" IsRunning="False" IsVisible="False" />
+
+            <CollectionView x:Name="FilesView" SelectionMode="None" EmptyView="No files yet.">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate x:DataType="models:RemoteFile">
+                        <Grid Padding="0,8" ColumnDefinitions="*,Auto,Auto" ColumnSpacing="8">
+                            <VerticalStackLayout Grid.Column="0">
+                                <Label Text="{Binding Name}" FontAttributes="Bold" />
+                                <Label Text="{Binding SizeDisplay}" FontSize="12" TextColor="Gray" />
+                            </VerticalStackLayout>
+                            <Button Grid.Column="1" Text="Save" CommandParameter="{Binding Name}" Clicked="OnDownloadClicked" />
+                            <Button Grid.Column="2" Text="Delete" CommandParameter="{Binding Name}" Clicked="OnDeleteClicked" />
+                        </Grid>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
